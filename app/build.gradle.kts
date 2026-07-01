@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -13,6 +15,17 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
+
+        val secrets = Properties()
+        val secretsFile = rootProject.file("secrets.properties")
+        if (secretsFile.exists()) {
+            secrets.load(secretsFile.inputStream())
+        }
+
+        buildConfigField("String", "OKTA_CLIENT_ID", "\"${secrets.getProperty("OKTA_CLIENT_ID") ?: ""}\"")
+        buildConfigField("String", "OKTA_DISCOVERY_URI", "\"${secrets.getProperty("OKTA_DISCOVERY_URI") ?: ""}\"")
+        buildConfigField("String", "OKTA_REDIRECT_URI", "\"${secrets.getProperty("OKTA_REDIRECT_URI") ?: ""}\"")
+        buildConfigField("String", "OKTA_LOGOUT_URI", "\"${secrets.getProperty("OKTA_LOGOUT_URI") ?: ""}\"")
 
         manifestPlaceholders["appAuthRedirectScheme"] = "com.example.la.mx.gmmlife.portal"
 
@@ -32,6 +45,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 

@@ -1,15 +1,16 @@
 package com.example.la_mx_gmmlife_portal.core.auth
 
 import android.content.Context
+import com.example.la_mx_gmmlife_portal.BuildConfig
 import com.okta.oidc.OIDCConfig
 import com.okta.oidc.Okta
 import com.okta.oidc.clients.web.WebAuthClient
 
 object OktaConfig {
-    private const val CLIENT_ID = "0oa7...placeholder"
-    private const val REDIRECT_URI = "com.example.la.mx.gmmlife.portal:/callback"
-    private const val END_SESSION_REDIRECT_URI = "com.example.la.mx.gmmlife.portal:/logout"
-    private const val DISCOVERY_URI = "https://dev-123456.okta.com/oauth2/default"
+    private val CLIENT_ID = BuildConfig.OKTA_CLIENT_ID
+    private val REDIRECT_URI = BuildConfig.OKTA_REDIRECT_URI
+    private val END_SESSION_REDIRECT_URI = BuildConfig.OKTA_LOGOUT_URI
+    private val DISCOVERY_URI = BuildConfig.OKTA_DISCOVERY_URI
 
     fun provideWebAuthClient(context: Context): WebAuthClient {
         val config = OIDCConfig.Builder()
